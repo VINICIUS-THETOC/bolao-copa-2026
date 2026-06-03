@@ -1,0 +1,73 @@
+﻿jogo_id,time_a,time_b,score_time_a,score_time_b,diferenca_score,prob_vitoria_a,prob_empate,prob_vitoria_b,placar_a_estimado,placar_b_estimado,observacao
+1,MÉXICO,ÁFRICA DO SUL,56.6,33.6,23.0,81.9,16.6,1.5,1,0,Elo A=1974 B=1653; dr=386; resultado mais provavel=VITORIA_A; probs em %
+2,ESPANHA,ARABIA SAUDITA,100.0,22.8,77.2,87.2,12.8,0.0,4,0,Elo A=2227 B=1688; dr=539; resultado mais provavel=VITORIA_A; probs em %
+3,COREIA DO SUL,REP. TCHECA,58.0,43.2,14.8,49.4,26.5,24.1,2,1,Elo A=1880 B=1790; dr=90; resultado mais provavel=VITORIA_A; probs em %
+4,BÉLGICA,IRÃ,57.9,56.8,1.0,45.2,27.6,27.1,1,0,Elo A=1951 B=1888; dr=64; resultado mais provavel=VITORIA_A; probs em %
+5,CANADÁ,BÓSNIA,49.4,14.5,34.9,77.4,18.3,4.2,2,0,Elo A=1905 B=1646; dr=324; resultado mais provavel=VITORIA_A; probs em %
+6,URUGUAI,CABO VERDE,51.3,27.3,24.0,74.4,19.4,6.2,1,0,Elo A=1976 B=1687; dr=289; resultado mais provavel=VITORIA_A; probs em %
+7,ESTADOS UNIDOS,PARAGUAI,38.4,41.2,-2.8,32.7,29.7,37.6,0,1,Elo A=1836 B=1918; dr=-17; resultado mais provavel=VITORIA_B; probs em %
+8,NOVA ZELÂNDIA,EGITO,41.8,48.2,-6.4,26.8,27.5,45.6,0,1,Elo A=1737 B=1803; dr=-66; resultado mais provavel=VITORIA_B; probs em %
+9,CATAR,SUIÇA,0.0,55.5,-55.5,0.1,15.6,84.3,0,4,Elo A=1532 B=1959; dr=-427; resultado mais provavel=VITORIA_B; probs em %
+10,ARGENTINA,ÁUSTRIA,92.5,59.0,33.5,75.1,19.1,5.8,1,0,Elo A=2187 B=1890; dr=297; resultado mais provavel=VITORIA_A; probs em %
+11,BRASIL,MARROCOS,65.9,87.6,-21.6,45.6,27.5,26.9,1,0,Elo A=2066 B=2000; dr=66; resultado mais provavel=VITORIA_A; probs em %
+12,FRANÇA,IRAQUE,78.6,35.1,43.5,84.0,15.7,0.3,1,0,Elo A=2143 B=1722; dr=421; resultado mais provavel=VITORIA_A; probs em %
+13,HAITI,ESCÓCIA,46.1,35.9,10.3,21.4,25.5,53.1,1,2,Elo A=1716 B=1830; dr=-114; resultado mais provavel=VITORIA_B; probs em %
+14,NORUEGA,SENEGAL,75.6,68.1,7.4,43.0,28.2,28.8,1,0,Elo A=1972 B=1922; dr=50; resultado mais provavel=VITORIA_A; probs em %
+15,AUSTRÁLIA,TURQUIA,55.3,60.4,-5.1,27.3,27.7,45.1,0,1,Elo A=1901 B=1964; dr=-62; resultado mais provavel=VITORIA_B; probs em %
+16,JORDÂNIA,ARGÉLIA,38.3,65.5,-27.3,28.6,28.2,43.3,0,2,Elo A=1812 B=1864; dr=-51; resultado mais provavel=VITORIA_B; probs em %
+17,ALEMANHA,CURAÇAO,71.5,28.3,43.2,82.3,16.5,1.3,2,0,Elo A=1997 B=1605; dr=392; resultado mais provavel=VITORIA_A; probs em %
+18,PORTUGAL,UZBEQUISTÃO,70.6,45.2,25.5,66.6,21.8,11.6,1,0,Elo A=2040 B=1826; dr=215; resultado mais provavel=VITORIA_A; probs em %
+19,HOLANDA,JAPÃO,71.0,78.6,-7.6,39.3,29.2,31.4,1,0,Elo A=2022 B=1995; dr=27; resultado mais provavel=VITORIA_A; probs em %
+20,INGLATERRA,GANA,78.2,18.6,59.6,85.3,14.7,0.0,3,0,Elo A=2084 B=1626; dr=458; resultado mais provavel=VITORIA_A; probs em %
+21,COSTA DO MARFIM,EQUADOR,52.4,58.4,-6.1,10.5,21.3,68.2,0,1,Elo A=1797 B=2025; dr=-228; resultado mais provavel=VITORIA_B; probs em %
+22,PANAMÁ,CROÁCIA,42.7,59.0,-16.4,21.9,25.7,52.4,1,2,Elo A=1858 B=1967; dr=-110; resultado mais provavel=VITORIA_B; probs em %
+23,SUÉCIA,TUNÍSIA,36.2,40.1,-3.9,39.6,29.2,31.2,1,0,Elo A=1773 B=1744; dr=29; resultado mais provavel=VITORIA_A; probs em %
+24,COLOMBIA,CONGO,67.7,50.3,17.3,74.4,19.4,6.2,1,0,Elo A=2060 B=1770; dr=289; resultado mais provavel=VITORIA_A; probs em %
+25,ESPANHA,CABO VERDE,100.0,27.3,72.7,87.2,12.8,0.0,4,0,Elo A=2227 B=1687; dr=540; resultado mais provavel=VITORIA_A; probs em %
+26,SUIÇA,CANADÁ,55.5,49.4,6.1,33.4,30.0,36.7,0,1,Elo A=1959 B=1905; dr=-11; resultado mais provavel=VITORIA_B; probs em %
+27,BÉLGICA,EGITO,57.9,48.2,9.6,58.1,24.2,17.7,1,0,Elo A=1951 B=1803; dr=149; resultado mais provavel=VITORIA_A; probs em %
+28,BÓSNIA,CATAR,14.5,0.0,14.5,53.1,25.5,21.4,2,1,Elo A=1646 B=1532; dr=114; resultado mais provavel=VITORIA_A; probs em %
+29,ARABIA SAUDITA,URUGUAI,22.8,51.3,-28.5,6.3,19.4,74.3,0,1,Elo A=1688 B=1976; dr=-288; resultado mais provavel=VITORIA_B; probs em %
+30,MARROCOS,HAITI,87.6,46.1,41.4,73.9,19.5,6.6,2,0,Elo A=2000 B=1716; dr=284; resultado mais provavel=VITORIA_A; probs em %
+31,IRÃ,NOVA ZELÂNDIA,56.8,41.8,15.0,58.5,24.1,17.5,1,0,Elo A=1888 B=1737; dr=151; resultado mais provavel=VITORIA_A; probs em %
+32,ESCÓCIA,BRASIL,35.9,65.9,-30.1,10.0,21.1,69.0,0,2,Elo A=1830 B=2066; dr=-235; resultado mais provavel=VITORIA_B; probs em %
+33,FRANÇA,SENEGAL,78.6,68.1,10.5,67.4,21.5,11.1,1,0,Elo A=2143 B=1922; dr=221; resultado mais provavel=VITORIA_A; probs em %
+34,ÁFRICA DO SUL,COREIA DO SUL,33.6,58.0,-24.5,10.6,21.4,68.0,0,1,Elo A=1653 B=1880; dr=-227; resultado mais provavel=VITORIA_B; probs em %
+35,IRAQUE,NORUEGA,35.1,75.6,-40.5,8.9,20.6,70.5,0,2,Elo A=1722 B=1972; dr=-250; resultado mais provavel=VITORIA_B; probs em %
+36,REP. TCHECA,MÉXICO,43.2,56.6,-13.3,9.0,20.6,70.4,0,1,Elo A=1790 B=1974; dr=-249; resultado mais provavel=VITORIA_B; probs em %
+37,ARGENTINA,ARGÉLIA,92.5,65.5,26.9,77.4,18.3,4.3,1,0,Elo A=2187 B=1864; dr=324; resultado mais provavel=VITORIA_A; probs em %
+38,CURAÇAO,COSTA DO MARFIM,28.3,52.4,-24.1,13.6,22.5,63.9,0,1,Elo A=1605 B=1797; dr=-192; resultado mais provavel=VITORIA_B; probs em %
+39,ÁUSTRIA,JORDÂNIA,59.0,38.3,20.7,47.5,27.0,25.5,1,0,Elo A=1890 B=1812; dr=78; resultado mais provavel=VITORIA_A; probs em %
+40,EQUADOR,ALEMANHA,58.4,71.5,-13.1,39.6,29.2,31.3,1,0,Elo A=2025 B=1997; dr=29; resultado mais provavel=VITORIA_A; probs em %
+41,PORTUGAL,CONGO,70.6,50.3,20.3,72.6,20.0,7.5,1,0,Elo A=2040 B=1770; dr=270; resultado mais provavel=VITORIA_A; probs em %
+42,TUNÍSIA,HOLANDA,40.1,71.0,-30.9,6.9,19.7,73.4,0,1,Elo A=1744 B=2022; dr=-279; resultado mais provavel=VITORIA_B; probs em %
+43,INGLATERRA,CROÁCIA,78.2,59.0,19.1,53.5,25.4,21.1,1,0,Elo A=2084 B=1967; dr=117; resultado mais provavel=VITORIA_A; probs em %
+44,JAPÃO,SUÉCIA,78.6,36.2,42.4,67.5,21.5,11.0,3,0,Elo A=1995 B=1773; dr=222; resultado mais provavel=VITORIA_A; probs em %
+45,GANA,PANAMÁ,18.6,42.7,-24.1,10.3,21.2,68.5,1,2,Elo A=1626 B=1858; dr=-231; resultado mais provavel=VITORIA_B; probs em %
+46,TURQUIA,ESTADOS UNIDOS,60.4,38.4,22.1,45.2,27.6,27.2,2,1,Elo A=1964 B=1836; dr=63; resultado mais provavel=VITORIA_A; probs em %
+47,UZBEQUISTÃO,COLOMBIA,45.2,67.7,-22.5,10.1,21.1,68.8,0,1,Elo A=1826 B=2060; dr=-234; resultado mais provavel=VITORIA_B; probs em %
+48,PARAGUAI,AUSTRÁLIA,41.2,55.3,-14.1,37.5,29.8,32.8,1,0,Elo A=1918 B=1901; dr=16; resultado mais provavel=VITORIA_A; probs em %
+49,REP. TCHECA,ÁFRICA DO SUL,43.2,33.6,9.7,56.5,24.6,18.9,1,0,Elo A=1790 B=1653; dr=137; resultado mais provavel=VITORIA_A; probs em %
+50,NORUEGA,FRANÇA,75.6,78.6,-3.1,15.5,23.3,61.2,1,2,Elo A=1972 B=2143; dr=-171; resultado mais provavel=VITORIA_B; probs em %
+51,SUIÇA,BÓSNIA,55.5,14.5,41.0,76.5,18.7,4.9,3,0,Elo A=1959 B=1646; dr=313; resultado mais provavel=VITORIA_A; probs em %
+52,SENEGAL,IRAQUE,68.1,35.1,33.0,64.8,22.3,12.9,1,0,Elo A=1922 B=1722; dr=200; resultado mais provavel=VITORIA_A; probs em %
+53,CANADÁ,CATAR,49.4,0.0,49.4,84.7,15.3,0.0,2,0,Elo A=1905 B=1532; dr=438; resultado mais provavel=VITORIA_A; probs em %
+54,CABO VERDE,ARABIA SAUDITA,27.3,22.8,4.5,34.6,30.5,34.9,0,1,Elo A=1687 B=1688; dr=-1; resultado mais provavel=VITORIA_B; probs em %
+55,MÉXICO,COREIA DO SUL,56.6,58.0,-1.5,59.5,23.8,16.7,1,0,Elo A=1974 B=1880; dr=159; resultado mais provavel=VITORIA_A; probs em %
+56,URUGUAI,ESPANHA,51.3,100.0,-48.7,8.8,20.6,70.6,0,1,Elo A=1976 B=2227; dr=-250; resultado mais provavel=VITORIA_B; probs em %
+57,ESTADOS UNIDOS,AUSTRÁLIA,38.4,55.3,-16.9,34.7,30.5,34.8,0,1,Elo A=1836 B=1901; dr=-1; resultado mais provavel=VITORIA_B; probs em %
+58,NOVA ZELÂNDIA,BÉLGICA,41.8,57.9,-16.0,11.6,21.8,66.6,1,2,Elo A=1737 B=1951; dr=-215; resultado mais provavel=VITORIA_B; probs em %
+59,ESCÓCIA,MARROCOS,35.9,87.6,-51.7,15.7,23.4,60.9,0,3,Elo A=1830 B=2000; dr=-169; resultado mais provavel=VITORIA_B; probs em %
+60,EGITO,IRÃ,48.2,56.8,-8.6,24.6,26.7,48.7,0,1,Elo A=1803 B=1888; dr=-85; resultado mais provavel=VITORIA_B; probs em %
+61,BRASIL,HAITI,65.9,46.1,19.8,79.4,17.6,3.0,2,1,Elo A=2066 B=1716; dr=350; resultado mais provavel=VITORIA_A; probs em %
+62,PANAMÁ,INGLATERRA,42.7,78.2,-35.5,10.7,21.4,68.0,0,2,Elo A=1858 B=2084; dr=-226; resultado mais provavel=VITORIA_B; probs em %
+63,TURQUIA,PARAGUAI,60.4,41.2,19.2,42.4,28.4,29.2,1,0,Elo A=1964 B=1918; dr=46; resultado mais provavel=VITORIA_A; probs em %
+64,CROÁCIA,GANA,59.0,18.6,40.4,78.8,17.8,3.4,2,0,Elo A=1967 B=1626; dr=341; resultado mais provavel=VITORIA_A; probs em %
+65,HOLANDA,SUÉCIA,71.0,36.2,34.8,70.5,20.6,8.9,3,1,Elo A=2022 B=1773; dr=249; resultado mais provavel=VITORIA_A; probs em %
+66,COLOMBIA,PORTUGAL,67.7,70.6,-2.9,37.9,29.6,32.4,2,1,Elo A=2060 B=2040; dr=19; resultado mais provavel=VITORIA_A; probs em %
+67,ALEMANHA,COSTA DO MARFIM,71.5,52.4,19.1,64.8,22.3,12.9,1,0,Elo A=1997 B=1797; dr=199; resultado mais provavel=VITORIA_A; probs em %
+68,CONGO,UZBEQUISTÃO,50.3,45.2,5.2,28.1,28.0,43.9,0,1,Elo A=1770 B=1826; dr=-55; resultado mais provavel=VITORIA_B; probs em %
+69,EQUADOR,CURAÇAO,58.4,28.3,30.2,84.0,15.7,0.3,1,0,Elo A=2025 B=1605; dr=421; resultado mais provavel=VITORIA_A; probs em %
+70,ARGÉLIA,ÁUSTRIA,65.5,59.0,6.6,31.5,29.3,39.2,0,1,Elo A=1864 B=1890; dr=-27; resultado mais provavel=VITORIA_B; probs em %
+71,TUNÍSIA,JAPÃO,40.1,78.6,-38.5,8.8,20.6,70.7,0,1,Elo A=1744 B=1995; dr=-251; resultado mais provavel=VITORIA_B; probs em %
+72,JORDÂNIA,ARGENTINA,38.3,92.5,-54.2,1.9,16.9,81.2,0,2,Elo A=1812 B=2187; dr=-375; resultado mais provavel=VITORIA_B; probs em %

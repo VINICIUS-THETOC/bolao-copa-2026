@@ -1,0 +1,73 @@
+﻿jogo_id,time_a,time_b,score_time_a,score_time_b,diferenca_score,prob_vitoria_a,prob_empate,prob_vitoria_b,placar_a_estimado,placar_b_estimado,observacao
+1,MÉXICO,ÁFRICA DO SUL,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+2,ESPANHA,ARABIA SAUDITA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+3,COREIA DO SUL,REP. TCHECA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+4,BÉLGICA,IRÃ,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+5,CANADÁ,BÓSNIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+6,URUGUAI,CABO VERDE,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+7,ESTADOS UNIDOS,PARAGUAI,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+8,NOVA ZELÂNDIA,EGITO,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+9,CATAR,SUIÇA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+10,ARGENTINA,ÁUSTRIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+11,BRASIL,MARROCOS,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+12,FRANÇA,IRAQUE,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+13,HAITI,ESCÓCIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+14,NORUEGA,SENEGAL,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+15,AUSTRÁLIA,TURQUIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+16,JORDÂNIA,ARGÉLIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+17,ALEMANHA,CURAÇAO,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+18,PORTUGAL,UZBEQUISTÃO,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+19,HOLANDA,JAPÃO,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+20,INGLATERRA,GANA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+21,COSTA DO MARFIM,EQUADOR,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+22,PANAMÁ,CROÁCIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+23,SUÉCIA,TUNÍSIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+24,COLOMBIA,CONGO,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+25,ESPANHA,CABO VERDE,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+26,SUIÇA,CANADÁ,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+27,BÉLGICA,EGITO,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+28,BÓSNIA,CATAR,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+29,ARABIA SAUDITA,URUGUAI,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+30,MARROCOS,HAITI,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+31,IRÃ,NOVA ZELÂNDIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+32,ESCÓCIA,BRASIL,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+33,FRANÇA,SENEGAL,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+34,ÁFRICA DO SUL,COREIA DO SUL,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+35,IRAQUE,NORUEGA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+36,REP. TCHECA,MÉXICO,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+37,ARGENTINA,ARGÉLIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+38,CURAÇAO,COSTA DO MARFIM,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+39,ÁUSTRIA,JORDÂNIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+40,EQUADOR,ALEMANHA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+41,PORTUGAL,CONGO,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+42,TUNÍSIA,HOLANDA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+43,INGLATERRA,CROÁCIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+44,JAPÃO,SUÉCIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+45,GANA,PANAMÁ,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+46,TURQUIA,ESTADOS UNIDOS,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+47,UZBEQUISTÃO,COLOMBIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+48,PARAGUAI,AUSTRÁLIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+49,REP. TCHECA,ÁFRICA DO SUL,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+50,NORUEGA,FRANÇA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+51,SUIÇA,BÓSNIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+52,SENEGAL,IRAQUE,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+53,CANADÁ,CATAR,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+54,CABO VERDE,ARABIA SAUDITA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+55,MÉXICO,COREIA DO SUL,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+56,URUGUAI,ESPANHA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+57,ESTADOS UNIDOS,AUSTRÁLIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+58,NOVA ZELÂNDIA,BÉLGICA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+59,ESCÓCIA,MARROCOS,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+60,EGITO,IRÃ,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+61,BRASIL,HAITI,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+62,PANAMÁ,INGLATERRA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+63,TURQUIA,PARAGUAI,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+64,CROÁCIA,GANA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+65,HOLANDA,SUÉCIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+66,COLOMBIA,PORTUGAL,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+67,ALEMANHA,COSTA DO MARFIM,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+68,CONGO,UZBEQUISTÃO,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+69,EQUADOR,CURAÇAO,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+70,ARGÉLIA,ÁUSTRIA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+71,TUNÍSIA,JAPÃO,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv
+72,JORDÂNIA,ARGENTINA,,,,,,,,,preencher scores com base no metricas_times_para_preencher.csv

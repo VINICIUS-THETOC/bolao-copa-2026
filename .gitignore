@@ -1,0 +1,10 @@
+# Ambiente Python
+.venv/
+__pycache__/
+*.pyc
+
+# Cache de dados (baixado automaticamente por prever_copa2026.py)
+results.csv
+
+# Sistema
+.DS_Store

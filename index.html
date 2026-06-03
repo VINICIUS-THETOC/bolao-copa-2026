@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a7d52">
+<title>Bolão Copa 2026 ⚽</title>
+<!--
+  App web estático de arquivo único (HTML+CSS+JS puro, sem build/backend).
+  Os dados vêm de dados.js (gerado por gerar_site.py -> objeto global DADOS).
+  Funciona em file:// e no GitHub Pages. Estado do usuário só em localStorage.
+-->
+<style>
+  /* ---------- Tema / variáveis ---------- */
+  :root{
+    --verde:#0a7d52; --verde2:#0fb172; --azul:#1565c0; --amarelo:#f5c518;
+    --bg:#f4f6f8; --card:#ffffff; --texto:#16202a; --suave:#5b6b78;
+    --linha:#e4e9ee; --a:#1565c0; --e:#9aa6b0; --b:#e53935;
+    --sombra:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+    --r:14px;
+  }
+  [data-tema="escuro"]{
+    --bg:#0e1419; --card:#18222b; --texto:#eef3f7; --suave:#9fb0bd;
+    --linha:#26333d; --sombra:0 1px 3px rgba(0,0,0,.4);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--bg); color:var(--texto); line-height:1.45;
+    padding-bottom:72px; /* espaço p/ barra inferior */
+  }
+  /* ---------- Cabeçalho ---------- */
+  header{
+    background:linear-gradient(120deg,var(--verde),var(--azul));
+    color:#fff; padding:14px 16px calc(14px + env(safe-area-inset-top));
+    position:sticky; top:0; z-index:20; box-shadow:var(--sombra);
+  }
+  .head-row{display:flex; align-items:center; justify-content:space-between; gap:8px;}
+  header h1{font-size:1.15rem; margin:0; font-weight:700; letter-spacing:.2px;}
+  header .sub{font-size:.72rem; opacity:.9; margin-top:2px;}
+  #btnTema{background:rgba(255,255,255,.18); border:0; color:#fff; font-size:1.1rem;
+    width:38px; height:38px; border-radius:50%; cursor:pointer;}
+  /* ---------- Conteúdo ---------- */
+  main{max-width:760px; margin:0 auto; padding:12px;}
+  .secao{display:none;} .secao.ativa{display:block; animation:fade .2s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;}}
+  /* ---------- Filtros ---------- */
+  .filtros{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;}
+  .filtros input[type=text], .filtros select{
+    flex:1 1 140px; padding:11px 12px; border:1px solid var(--linha);
+    border-radius:10px; background:var(--card); color:var(--texto); font-size:.95rem;
+  }
+  .chk{display:flex; align-items:center; gap:6px; font-size:.85rem; color:var(--suave);
+    background:var(--card); border:1px solid var(--linha); border-radius:10px; padding:0 10px;}
+  .chk input{width:18px; height:18px;}
+  /* ---------- Cards de jogo ---------- */
+  .card{background:var(--card); border:1px solid var(--linha); border-radius:var(--r);
+    box-shadow:var(--sombra); padding:12px 14px; margin-bottom:10px;}
+  .card .topo{display:flex; align-items:center; justify-content:space-between; gap:6px;
+    font-size:.7rem; color:var(--suave); margin-bottom:6px;}
+  .tag{font-size:.66rem; padding:2px 7px; border-radius:20px; font-weight:600;}
+  .tag.aberto{background:rgba(245,197,24,.18); color:#9a7b00;}
+  .tag.fav{background:rgba(15,177,114,.16); color:#0a7d52;}
+  [data-tema="escuro"] .tag.aberto{color:var(--amarelo);}
+  [data-tema="escuro"] .tag.fav{color:var(--verde2);}
+  .confronto{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px;}
+  .lado{display:flex; flex-direction:column; align-items:center; text-align:center; gap:2px;}
+  .lado .fl{font-size:1.9rem; line-height:1;}
+  .lado .nm{font-size:.78rem; font-weight:600; word-break:break-word;}
+  .placar{font-size:1.5rem; font-weight:800; letter-spacing:1px; white-space:nowrap;}
+  .placar small{display:block; font-size:.58rem; font-weight:600; color:var(--suave);
+    letter-spacing:.5px; text-align:center;}
+  /* ---------- Barra de probabilidades ---------- */
+  .probwrap{margin-top:10px;}
+  .barra{display:flex; height:22px; border-radius:7px; overflow:hidden; font-size:.62rem;
+    font-weight:700; color:#fff;}
+  .barra span{display:flex; align-items:center; justify-content:center; min-width:0;
+    transition:flex-basis .3s;}
+  .pa{background:var(--a);} .pe{background:var(--e);} .pb{background:var(--b);}
+  .leg{display:flex; justify-content:space-between; font-size:.66rem; color:var(--suave); margin-top:4px;}
+  .leg b{color:var(--texto);}
+  /* ---------- Aba palpite ---------- */
+  .nomebox{display:flex; gap:8px; margin-bottom:12px;}
+  .nomebox input{flex:1; padding:11px 12px; border:1px solid var(--linha); border-radius:10px;
+    background:var(--card); color:var(--texto); font-size:.95rem;}
+  .pcard{background:var(--card); border:1px solid var(--linha); border-radius:var(--r);
+    box-shadow:var(--sombra); padding:10px 12px; margin-bottom:9px;}
+  .pgrid{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px;}
+  .pteam{display:flex; align-items:center; gap:6px; font-size:.82rem; font-weight:600; min-width:0;}
+  .pteam.b{justify-content:flex-end; text-align:right;}
+  .pteam .fl{font-size:1.3rem;}
+  .pteam .nm{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .pin{display:flex; align-items:center; gap:5px;}
+  .pin input{width:46px; height:44px; text-align:center; font-size:1.15rem; font-weight:700;
+    border:1px solid var(--linha); border-radius:10px; background:var(--bg); color:var(--texto);}
+  .pin .x{color:var(--suave); font-weight:700;}
+  .resultado{margin-top:7px; font-size:.72rem; display:none; align-items:center; gap:8px;
+    border-top:1px dashed var(--linha); padding-top:6px;}
+  .resultado.show{display:flex;}
+  .pts{font-weight:800; padding:1px 8px; border-radius:20px; font-size:.7rem;}
+  .pts.p5{background:rgba(15,177,114,.18); color:#0a7d52;}
+  .pts.p3{background:rgba(21,101,192,.16); color:#1565c0;}
+  .pts.p0{background:rgba(229,57,53,.14); color:#c62828;}
+  [data-tema="escuro"] .pts.p5{color:var(--verde2);}
+  [data-tema="escuro"] .pts.p3{color:#7ab0f5;}
+  [data-tema="escuro"] .pts.p0{color:#ef9a9a;}
+  .mini{font-size:.66rem; color:var(--suave);}
+  /* ---------- Botões ---------- */
+  .acoes{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 14px;}
+  button.btn{flex:1 1 auto; padding:12px 14px; border:0; border-radius:11px; font-size:.9rem;
+    font-weight:700; cursor:pointer; color:#fff; background:var(--verde); min-width:120px;}
+  button.btn.sec{background:var(--azul);} button.btn.ghost{background:transparent;
+    color:var(--suave); border:1px solid var(--linha);}
+  button.btn:active{transform:translateY(1px);}
+  /* ---------- Placar total (sticky) ---------- */
+  #totalbar{position:sticky; top:62px; z-index:10; background:var(--card);
+    border:1px solid var(--linha); border-radius:12px; box-shadow:var(--sombra);
+    padding:10px 14px; margin-bottom:12px; display:none; align-items:center;
+    justify-content:space-between; gap:10px;}
+  #totalbar.show{display:flex;}
+  #totalbar .big{font-size:1.5rem; font-weight:800; color:var(--verde);}
+  #totalbar .lbl{font-size:.68rem; color:var(--suave);}
+  /* ---------- Tabela força ---------- */
+  .tabela-wrap{overflow-x:auto; background:var(--card); border:1px solid var(--linha);
+    border-radius:var(--r); box-shadow:var(--sombra);}
+  table{border-collapse:collapse; width:100%; font-size:.8rem;}
+  th,td{padding:9px 8px; text-align:right; white-space:nowrap;}
+  th:nth-child(2),td:nth-child(2){text-align:left;}
+  thead th{position:sticky; top:0; background:var(--card); cursor:pointer; user-select:none;
+    color:var(--suave); font-size:.7rem; border-bottom:2px solid var(--linha);}
+  thead th.ativa{color:var(--verde);}
+  tbody tr{border-bottom:1px solid var(--linha);}
+  tbody tr:nth-child(odd){background:rgba(127,127,127,.03);}
+  .barmini{height:7px; border-radius:4px; background:linear-gradient(90deg,var(--verde2),var(--azul));}
+  /* Gráfico top16 */
+  .grafico{background:var(--card); border:1px solid var(--linha); border-radius:var(--r);
+    box-shadow:var(--sombra); padding:12px 14px; margin-bottom:12px;}
+  .grafico h3{margin:.1rem 0 .7rem; font-size:.85rem;}
+  .grow{display:grid; grid-template-columns:96px 1fr 38px; align-items:center; gap:8px; margin:4px 0;
+    font-size:.72rem;}
+  .grow .gb{height:13px; border-radius:4px; background:linear-gradient(90deg,var(--verde2),var(--azul));}
+  /* ---------- Barra inferior ---------- */
+  nav{position:fixed; bottom:0; left:0; right:0; z-index:30; display:flex;
+    background:var(--card); border-top:1px solid var(--linha);
+    padding-bottom:env(safe-area-inset-bottom); box-shadow:0 -1px 6px rgba(0,0,0,.06);}
+  nav button{flex:1; background:none; border:0; padding:9px 4px; cursor:pointer;
+    color:var(--suave); font-size:.66rem; display:flex; flex-direction:column; align-items:center; gap:3px;}
+  nav button .ic{font-size:1.25rem;}
+  nav button.ativa{color:var(--verde); font-weight:700;}
+  footer{text-align:center; font-size:.66rem; color:var(--suave); padding:14px 16px 4px;}
+  .vazio{text-align:center; color:var(--suave); padding:30px 10px; font-size:.85rem;}
+  .toast{position:fixed; left:50%; bottom:84px; transform:translateX(-50%);
+    background:#16202a; color:#fff; padding:10px 16px; border-radius:24px; font-size:.8rem;
+    opacity:0; pointer-events:none; transition:opacity .25s; z-index:50; max-width:90%;}
+  .toast.show{opacity:.96;}
+</style>
+</head>
+<body>
+<header>
+  <div class="head-row">
+    <div>
+      <h1>⚽ Bolão Copa 2026</h1>
+      <div class="sub" id="subHead">Previsões do modelo • fase de grupos</div>
+    </div>
+    <button id="btnTema" title="Alternar tema" onclick="toggleTema()">🌙</button>
+  </div>
+</header>
+
+<main>
+  <!-- ============ ABA 1 — JOGOS ============ -->
+  <section id="sec-jogos" class="secao ativa">
+    <div class="filtros">
+      <input type="text" id="busca" placeholder="🔎 Buscar seleção..." oninput="renderJogos()">
+      <select id="fav" onchange="renderJogos()"><!-- preenchido via JS --></select>
+    </div>
+    <div id="listaJogos"></div>
+  </section>
+
+  <!-- ============ ABA 2 — MEU PALPITE ============ -->
+  <section id="sec-palpite" class="secao">
+    <div class="nomebox">
+      <input type="text" id="nomeUser" placeholder="Seu nome (ex.: Palpites do João)"
+             oninput="salvarNome()">
+    </div>
+    <div class="acoes">
+      <button class="btn" onclick="compararModelo()">🏆 Comparar com o modelo</button>
+      <button class="btn sec" onclick="preencherModelo()">🤖 Preencher com o modelo</button>
+      <button class="btn ghost" onclick="limparPalpites()">🧹 Limpar</button>
+      <button class="btn ghost" onclick="exportar('csv')">⬇️ CSV</button>
+      <button class="btn ghost" onclick="exportar('json')">⬇️ JSON</button>
+    </div>
+    <div id="totalbar">
+      <div><div class="lbl">SEUS PONTOS vs MODELO</div><div class="big" id="totalPts">0</div></div>
+      <div style="text-align:right">
+        <div class="lbl">Placares cravados</div>
+        <div class="big" id="totalCrav" style="color:var(--azul)">0</div>
+      </div>
+    </div>
+    <div id="listaPalpite"></div>
+  </section>
+
+  <!-- ============ ABA 3 — FORÇA ============ -->
+  <section id="sec-forca" class="secao">
+    <div class="grafico">
+      <h3>📊 Top 16 — Score de força</h3>
+      <div id="graf16"></div>
+    </div>
+    <div class="tabela-wrap">
+      <table id="tabForca">
+        <thead><tr>
+          <th data-k="ranking" data-num="1">#</th>
+          <th data-k="time" data-num="0">Seleção</th>
+          <th data-k="score_forca" data-num="1" class="ativa">Força</th>
+          <th data-k="elo" data-num="1">Elo</th>
+          <th data-k="aproveitamento" data-num="1">Aprov.</th>
+          <th data-k="media_gols_pro" data-num="1">GP/j</th>
+          <th data-k="media_gols_contra" data-num="1">GC/j</th>
+          <th data-k="fase_copa_2022" data-num="0">Copa'22</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<nav>
+  <button class="ativa" data-sec="jogos" onclick="irPara('jogos')">
+    <span class="ic">📋</span>Jogos</button>
+  <button data-sec="palpite" onclick="irPara('palpite')">
+    <span class="ic">✏️</span>Meu palpite</button>
+  <button data-sec="forca" onclick="irPara('forca')">
+    <span class="ic">💪</span>Força</button>
+</nav>
+
+<footer id="rodape"></footer>
+<div class="toast" id="toast"></div>
+
+<script src="dados.js"></script>
+<script>
+/* =======================================================================
+   Bolão Copa 2026 — lógica do app (JS puro)
+   ======================================================================= */
+const LS_PALP = "bolao2026_palpites";
+const LS_NOME = "bolao2026_nome";
+const LS_TEMA = "bolao2026_tema";
+
+const fmt = n => (n===null||n===undefined||Number.isNaN(n)) ? "—" : n;
+const $ = s => document.querySelector(s);
+
+/* ---------- Tema ---------- */
+function aplicarTema(t){
+  document.documentElement.setAttribute("data-tema", t);
+  $("#btnTema").textContent = t==="escuro" ? "☀️" : "🌙";
+}
+function toggleTema(){
+  const atual = document.documentElement.getAttribute("data-tema")==="escuro" ? "claro":"escuro";
+  localStorage.setItem(LS_TEMA, atual); aplicarTema(atual);
+}
+
+/* ---------- Navegação entre abas ---------- */
+function irPara(sec){
+  document.querySelectorAll(".secao").forEach(s=>s.classList.remove("ativa"));
+  $("#sec-"+sec).classList.add("ativa");
+  document.querySelectorAll("nav button").forEach(b=>
+    b.classList.toggle("ativa", b.dataset.sec===sec));
+  window.scrollTo({top:0});
+}
+
+/* ---------- Toast ---------- */
+let toastT;
+function toast(msg){
+  const el=$("#toast"); el.textContent=msg; el.classList.add("show");
+  clearTimeout(toastT); toastT=setTimeout(()=>el.classList.remove("show"),1800);
+}
+
+/* ---------- Helpers de resultado ---------- */
+function resultadoDe(a,b){           // 'A' | 'E' | 'B' | null
+  if(a===""||b===""||a===null||b===null) return null;
+  a=+a; b=+b;
+  if(Number.isNaN(a)||Number.isNaN(b)) return null;
+  return a>b ? "A" : (a<b ? "B" : "E");
+}
+function ehAberto(j){ return Math.max(j.prob_a,j.prob_e,j.prob_b) < 40; }
+
+/* =======================================================================
+   ABA 1 — JOGOS
+   ======================================================================= */
+function renderJogos(){
+  const q = ($("#busca").value||"").trim().toUpperCase();
+  const favSel = $("#fav").value;
+  const lista = $("#listaJogos"); lista.innerHTML="";
+  let n=0;
+  DADOS.JOGOS.forEach(j=>{
+    if(favSel && j.time_a!==favSel && j.time_b!==favSel) return;
+    if(q && !(j.time_a.includes(q) || j.time_b.includes(q))) return;
+    n++;
+    const fa = j.prob_a, fe=j.prob_e, fb=j.prob_b;
+    const favLado = fa>=fe && fa>=fb ? "A" : (fb>=fa && fb>=fe ? "B":"E");
+    const aberto = ehAberto(j);
+    const tag = aberto
+      ? `<span class="tag aberto">⚖️ jogo aberto</span>`
+      : `<span class="tag fav">★ favorito: ${favLado==="A"?j.time_a:(favLado==="B"?j.time_b:"empate")}</span>`;
+    const card = document.createElement("div");
+    card.className="card";
+    card.innerHTML = `
+      <div class="topo"><span>Jogo ${j.jogo_id}</span>${tag}</div>
+      <div class="confronto">
+        <div class="lado"><span class="fl">${j.bandeira_a}</span><span class="nm">${j.time_a}</span></div>
+        <div class="placar">${fmt(j.placar_a)}<span style="opacity:.4">×</span>${fmt(j.placar_b)}
+          <small>palpite do modelo</small></div>
+        <div class="lado"><span class="fl">${j.bandeira_b}</span><span class="nm">${j.time_b}</span></div>
+      </div>
+      <div class="probwrap">
+        <div class="barra">
+          <span class="pa" style="flex-basis:${fa}%">${fa>=8?fa+"%":""}</span>
+          <span class="pe" style="flex-basis:${fe}%">${fe>=8?fe+"%":""}</span>
+          <span class="pb" style="flex-basis:${fb}%">${fb>=8?fb+"%":""}</span>
+        </div>
+        <div class="leg">
+          <span>Vit. ${j.time_a}: <b>${fa}%</b></span>
+          <span>Empate: <b>${fe}%</b></span>
+          <span>Vit. ${j.time_b}: <b>${fb}%</b></span>
+        </div>
+      </div>`;
+    lista.appendChild(card);
+  });
+  if(n===0) lista.innerHTML=`<div class="vazio">Nenhum jogo encontrado.</div>`;
+}
+
+/* =======================================================================
+   ABA 2 — MEU PALPITE
+   ======================================================================= */
+function lerPalpites(){
+  try{ return JSON.parse(localStorage.getItem(LS_PALP)) || {}; }
+  catch(e){ return {}; }
+}
+function salvarPalpites(p){ localStorage.setItem(LS_PALP, JSON.stringify(p)); }
+
+function salvarNome(){ localStorage.setItem(LS_NOME, $("#nomeUser").value); }
+
+function renderPalpite(){
+  const palp = lerPalpites();
+  const lista = $("#listaPalpite"); lista.innerHTML="";
+  DADOS.JOGOS.forEach(j=>{
+    const pa = (palp[j.jogo_id]?.a ?? "");
+    const pb = (palp[j.jogo_id]?.b ?? "");
+    const div = document.createElement("div");
+    div.className="pcard"; div.id="pcard-"+j.jogo_id;
+    div.innerHTML = `
+      <div class="pgrid">
+        <div class="pteam a"><span class="fl">${j.bandeira_a}</span>
+          <span class="nm">${j.time_a}</span></div>
+        <div class="pin">
+          <input type="number" min="0" max="20" inputmode="numeric" id="in-a-${j.jogo_id}"
+                 value="${pa}" oninput="onPalpite(${j.jogo_id})" aria-label="gols ${j.time_a}">
+          <span class="x">×</span>
+          <input type="number" min="0" max="20" inputmode="numeric" id="in-b-${j.jogo_id}"
+                 value="${pb}" oninput="onPalpite(${j.jogo_id})" aria-label="gols ${j.time_b}">
+        </div>
+        <div class="pteam b"><span class="nm">${j.time_b}</span>
+          <span class="fl">${j.bandeira_b}</span></div>
+      </div>
+      <div class="mini">Modelo: ${fmt(j.placar_a)}×${fmt(j.placar_b)}
+        (${j.prob_a}% / ${j.prob_e}% / ${j.prob_b}%)</div>
+      <div class="resultado" id="res-${j.jogo_id}"></div>`;
+    lista.appendChild(div);
+  });
+}
+
+function onPalpite(id){
+  const a = $("#in-a-"+id).value;
+  const b = $("#in-b-"+id).value;
+  const palp = lerPalpites();
+  if(a===""&&b===""){ delete palp[id]; }
+  else palp[id] = {a:a===""?"":+a, b:b===""?"":+b};
+  salvarPalpites(palp);
+  // se já está comparando, atualiza a linha
+  if($("#totalbar").classList.contains("show")) compararModelo(true);
+}
+
+function preencherModelo(){
+  const palp = {};
+  DADOS.JOGOS.forEach(j=>{ palp[j.jogo_id]={a:j.placar_a,b:j.placar_b}; });
+  salvarPalpites(palp); renderPalpite();
+  toast("Preenchido com os palpites do modelo 🤖");
+  if($("#totalbar").classList.contains("show")) compararModelo(true);
+}
+function limparPalpites(){
+  if(!confirm("Apagar todos os seus palpites?")) return;
+  localStorage.removeItem(LS_PALP); renderPalpite();
+  $("#totalbar").classList.remove("show");
+  document.querySelectorAll(".resultado").forEach(r=>r.classList.remove("show"));
+  toast("Palpites limpos 🧹");
+}
+
+/* Comparação com pontuação estilo bolão */
+function compararModelo(silencioso){
+  const palp = lerPalpites();
+  let total=0, cravados=0, preenchidos=0;
+  DADOS.JOGOS.forEach(j=>{
+    const p = palp[j.jogo_id];
+    const res = $("#res-"+j.jogo_id);
+    if(!p || p.a==="" || p.b===""){ res.classList.remove("show"); res.innerHTML=""; return; }
+    preenchidos++;
+    const meu = resultadoDe(p.a,p.b);
+    const mod = resultadoDe(j.placar_a,j.placar_b);
+    const placarExato = (+p.a===j.placar_a && +p.b===j.placar_b);
+    let pts=0, cls="p0", txt="errou o resultado";
+    if(placarExato){ pts=5; cls="p5"; txt="🎯 placar cravado!"; cravados++; }
+    else if(meu===mod){ pts=3; cls="p3"; txt="✅ acertou o resultado"; }
+    total += pts;
+    res.className="resultado show";
+    res.innerHTML = `<span class="pts ${cls}">${pts} pts</span>
+      <span>Você: <b>${p.a}×${p.b}</b> • Modelo: <b>${j.placar_a}×${j.placar_b}</b> — ${txt}</span>`;
+  });
+  $("#totalPts").textContent = total;
+  $("#totalCrav").textContent = cravados;
+  $("#totalbar").classList.add("show");
+  if(!silencioso){
+    if(preenchidos===0) toast("Preencha alguns palpites primeiro ✏️");
+    else toast(`Você fez ${total} pts em ${preenchidos} jogos contra o modelo`);
+    $("#totalbar").scrollIntoView({behavior:"smooth", block:"nearest"});
+  }
+}
+
+/* Exportar palpites */
+function exportar(tipo){
+  const palp = lerPalpites();
+  const nome = ($("#nomeUser").value||"meus_palpites").trim();
+  const linhas = DADOS.JOGOS.map(j=>{
+    const p = palp[j.jogo_id]||{};
+    return {jogo_id:j.jogo_id, time_a:j.time_a, time_b:j.time_b,
+            meu_placar_a:(p.a??""), meu_placar_b:(p.b??""),
+            modelo_a:j.placar_a, modelo_b:j.placar_b};
+  });
+  let blob, ext;
+  if(tipo==="json"){
+    blob = new Blob([JSON.stringify({nome, gerado_em:DADOS.gerado_em, palpites:linhas},null,2)],
+      {type:"application/json"}); ext="json";
+  } else {
+    const head = "jogo_id,time_a,time_b,meu_placar_a,meu_placar_b,modelo_a,modelo_b";
+    const corpo = linhas.map(r=>
+      `${r.jogo_id},"${r.time_a}","${r.time_b}",${r.meu_placar_a},${r.meu_placar_b},${r.modelo_a},${r.modelo_b}`
+    ).join("\n");
+    blob = new Blob(["﻿"+head+"\n"+corpo], {type:"text/csv;charset=utf-8"}); ext="csv";
+  }
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href=url; a.download = nome.replace(/[^\w\-]+/g,"_")+"_palpites."+ext;
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  toast("Arquivo exportado ⬇️");
+}
+
+/* =======================================================================
+   ABA 3 — FORÇA
+   ======================================================================= */
+let ordemForca = {k:"score_forca", dir:-1};
+function renderForca(){
+  const tbody = $("#tabForca tbody"); tbody.innerHTML="";
+  const arr = [...DADOS.TIMES].sort((x,y)=>{
+    let a=x[ordemForca.k], b=y[ordemForca.k];
+    if(typeof a==="string"){ return ordemForca.dir*a.localeCompare(b,"pt"); }
+    a=a??-Infinity; b=b??-Infinity;
+    return ordemForca.dir*(a-b);
+  });
+  const maxForca = Math.max(...DADOS.TIMES.map(t=>t.score_forca||0));
+  arr.forEach(t=>{
+    const aprov = t.aproveitamento!==null ? Math.round(t.aproveitamento*100)+"%" : "—";
+    const tr=document.createElement("tr");
+    tr.innerHTML = `
+      <td>${fmt(t.ranking)}</td>
+      <td>${t.bandeira} ${t.time}</td>
+      <td><b>${fmt(t.score_forca)}</b>
+        <div class="barmini" style="width:${(t.score_forca/maxForca*60)||0}px"></div></td>
+      <td>${fmt(t.elo)}</td>
+      <td>${aprov}</td>
+      <td>${fmt(t.media_gols_pro)}</td>
+      <td>${fmt(t.media_gols_contra)}</td>
+      <td style="text-align:left">${t.fase_copa_2022}</td>`;
+    tbody.appendChild(tr);
+  });
+  document.querySelectorAll("#tabForca thead th").forEach(th=>
+    th.classList.toggle("ativa", th.dataset.k===ordemForca.k));
+}
+function renderGrafico(){
+  const top = [...DADOS.TIMES].sort((a,b)=>(b.score_forca||0)-(a.score_forca||0)).slice(0,16);
+  const max = Math.max(...top.map(t=>t.score_forca||0))||1;
+  $("#graf16").innerHTML = top.map(t=>`
+    <div class="grow">
+      <span>${t.bandeira} ${t.time.length>10?t.time.slice(0,9)+"…":t.time}</span>
+      <span class="gb" style="width:${(t.score_forca/max*100)}%"></span>
+      <span style="text-align:right"><b>${fmt(t.score_forca)}</b></span>
+    </div>`).join("");
+}
+document.querySelectorAll("#tabForca thead th").forEach(th=>{
+  th.addEventListener("click", ()=>{
+    const k = th.dataset.k;
+    if(ordemForca.k===k) ordemForca.dir*=-1;
+    else ordemForca = {k, dir: (k==="time"||k==="ranking")?1:-1};
+    renderForca();
+  });
+});
+
+/* =======================================================================
+   Inicialização
+   ======================================================================= */
+function initFavSelect(){
+  const sel = $("#fav");
+  const nomes = [...new Set(DADOS.JOGOS.flatMap(j=>[j.time_a,j.time_b]))].sort((a,b)=>a.localeCompare(b,"pt"));
+  sel.innerHTML = `<option value="">⭐ Todos os times</option>` +
+    nomes.map(n=>`<option value="${n}">Só jogos: ${n}</option>`).join("");
+}
+function init(){
+  aplicarTema(localStorage.getItem(LS_TEMA)==="escuro" ? "escuro":"claro");
+  $("#nomeUser").value = localStorage.getItem(LS_NOME) || "";
+  $("#subHead").textContent = `${DADOS.JOGOS.length} jogos • previsões do modelo`;
+  $("#rodape").innerHTML =
+    `Dados gerados em <b>${DADOS.gerado_em}</b> • previsões automáticas, só pra diversão ⚽`;
+  initFavSelect();
+  renderJogos(); renderPalpite(); renderGrafico(); renderForca();
+}
+init();
+</script>
+</body>
+</html>
